@@ -4,6 +4,7 @@ using DeskAssistant.Core.Services;
 using DeskAssistantGrpcService.Extensions;
 using Grpc.Core;
 using NLog;
+using Telegram.Bot.Requests.Abstractions;
 using ILogger = NLog.ILogger;
 
 namespace DeskAssistantGrpcService.Services
@@ -185,6 +186,52 @@ namespace DeskAssistantGrpcService.Services
             catch (Exception ex)
             {
                 return new TaskDataBaseEchoResponse
+                {
+                    Success = false,
+                    Message = $"Ошибка: {ex.Message}"
+                };
+            }
+        }
+
+        public override async Task<TaskResponse> DeleteTaskById(DeleteTaskRequest deleteTask, ServerCallContext context)
+        {
+            try
+            {
+                var createdTask = await _taskService.DeleteTaskByIdAsync(deleteTask.TaskId);
+
+                return new TaskResponse
+                {
+                    Success = true,
+                    Message = $"Задача {deleteTask.TaskId} удалена"
+                };
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex, $"Ошибка удаления задачи {deleteTask.TaskId}");
+                return new TaskResponse
+                {
+                    Success = false,
+                    Message = $"Ошибка: {ex.Message}"
+                };
+            }
+        }
+
+        public override async Task<TaskResponse> DeleteExpiredTasks(DeleteExpiredRequest deys, ServerCallContext context)
+        {
+            try
+            {
+                var createdTask = await _taskService.DeleteExpiredTasksAsync(deys.DaysToKeep);
+
+                return new TaskResponse
+                {
+                    Success = true,
+                    Message = $"Задачи до {deys.DaysToKeep} дней удалены"
+                };
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex, $"Ошибка удаления задач до {deys.DaysToKeep} дней");
+                return new TaskResponse
                 {
                     Success = false,
                     Message = $"Ошибка: {ex.Message}"
