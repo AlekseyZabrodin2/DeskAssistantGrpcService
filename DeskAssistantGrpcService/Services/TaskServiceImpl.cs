@@ -54,6 +54,7 @@ namespace DeskAssistantGrpcService.Services
                 entity.DueTime = model.DueTime;
                 entity.ReminderTime = model.ReminderTime;
                 entity.CompletedDate = model.CompletedDate;
+                entity.NotificationIsOn = model.NotificationIsOn;
                 entity.IsRecurring = model.IsRecurring;
                 entity.RecurrencePattern = model.RecurrencePattern;
                 entity.Duration = model.Duration;
@@ -78,17 +79,17 @@ namespace DeskAssistantGrpcService.Services
             throw new NotImplementedException();
         }
 
-        public Task<CalendarTaskEntity> GetTaskByIdAsync(int id)
+        public Task<CalendarTaskEntity> GetTaskByIdAsync(string id)
         {
             throw new NotImplementedException();
         }
 
-        public Task<bool> DeleteTaskAsync(int id)
+        public Task<bool> DeleteTaskAsync(string id)
         {
             throw new NotImplementedException();
         }
 
-        public async Task<bool> DeleteTaskByIdAsync(int id)
+        public async Task<bool> DeleteTaskByIdAsync(string id)
         {
             using var context = _contextFactory.CreateDbContext();
 

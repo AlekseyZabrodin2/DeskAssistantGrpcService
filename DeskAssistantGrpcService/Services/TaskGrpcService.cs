@@ -128,7 +128,7 @@ namespace DeskAssistantGrpcService.Services
             {
                 await _telegramService.NotifiTaskCompletedAsync(new CalendarTaskModel
                 {
-                    Id = request.TaskId,
+                    Id = request.TaskId.ToString(),
                     Name = request.TaskName,
                     DueDate = DateOnly.Parse(request.TaskDueDate),
                     Priority = _enumExtensions.PrioritiesLevelFromString(request.TaskPriority)

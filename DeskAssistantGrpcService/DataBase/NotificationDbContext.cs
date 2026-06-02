@@ -20,6 +20,7 @@ namespace DeskAssistantGrpcService.DataBase
                 entity.HasKey(notif => notif.Id).HasName("PK_Notification");
 
                 entity.Property(notif => notif.ClientId).HasMaxLength(128).IsRequired();
+                entity.Property(notif => notif.NotificationTaskId).HasMaxLength(128).IsRequired();
                 entity.Property(notif => notif.IsEnabled).HasDefaultValue(false);
                 entity.Property(notif => notif.NotificationTime);
 

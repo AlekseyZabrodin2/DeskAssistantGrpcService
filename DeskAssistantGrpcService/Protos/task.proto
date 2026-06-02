@@ -32,6 +32,7 @@ message TaskItem {
     string is_recurring = 14;
     string recurrence_pattern = 15;
     string duration = 16;
+    string is_notification_on = 17;
 }
 
 message TaskItemRequest{
@@ -41,18 +42,18 @@ message TaskItemRequest{
 message EmptyRequest {}
 
 message TaskCompleteRequest{
-	int32 task_id = 1;
+	string task_id = 1;
 }
 
 message TaskNotifyRequest {
-  int32 task_id = 1;
+  string task_id = 1;
   string task_name = 2;
   string task_priority = 3;
   string task_due_date = 4;
 }
 
 message DeleteTaskRequest {
-    int32 task_id = 1;
+    string task_id = 1;
 }
 
 message DeleteExpiredRequest {    

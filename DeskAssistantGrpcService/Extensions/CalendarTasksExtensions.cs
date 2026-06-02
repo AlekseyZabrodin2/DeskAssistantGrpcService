@@ -13,7 +13,7 @@ namespace DeskAssistantGrpcService.Extensions
         {
             return new CalendarTaskModel
             {
-                Id = string.IsNullOrEmpty(taskItem.Id) ? 0 : int.Parse(taskItem.Id),
+                Id = string.IsNullOrEmpty(taskItem.Id) ? string.Empty : taskItem.Id,
                 Name = taskItem.Name,
                 Description = taskItem.Description,
                 DueDate = DateOnly.Parse(taskItem.DueDate),
@@ -24,7 +24,8 @@ namespace DeskAssistantGrpcService.Extensions
                 Tags = taskItem.Tags,
                 CreatedDate = taskItem.CreatedDate == "" ? null : DateTime.SpecifyKind(DateTime.Parse(taskItem.CreatedDate), DateTimeKind.Utc),
                 DueTime = taskItem.DueTime == "" ? null : TimeSpan.Parse(taskItem.DueTime),
-                ReminderTime = taskItem.ReminderTime == "" ? null : DateTime.SpecifyKind(DateTime.Parse(taskItem.ReminderTime), DateTimeKind.Utc),
+                ReminderTime = TimeSpan.Parse(taskItem.ReminderTime),
+                NotificationIsOn = string.IsNullOrEmpty(taskItem.IsNotificationOn) ? false : bool.Parse(taskItem.IsNotificationOn),
                 CompletedDate = taskItem.CompletedDate == "" ? null : DateTime.SpecifyKind(DateTime.Parse(taskItem.CompletedDate), DateTimeKind.Utc),
                 IsRecurring = string.IsNullOrEmpty(taskItem.IsRecurring) ? false : bool.Parse(taskItem.IsRecurring),
                 RecurrencePattern = taskItem.RecurrencePattern,
@@ -36,10 +37,13 @@ namespace DeskAssistantGrpcService.Extensions
         {
             return new CalendarTaskEntity
             {
+                Id = taskItem.Id,
                 Name = taskItem.Name,
                 Description = taskItem.Description,
                 CreatedDate = DateTime.SpecifyKind(DateTime.Parse(taskItem.CreatedDate), DateTimeKind.Utc),
                 DueDate = DateOnly.Parse(taskItem.DueDate),
+                ReminderTime = TimeSpan.Parse(taskItem.ReminderTime),
+                NotificationIsOn = bool.Parse(taskItem.IsNotificationOn),
                 Priority = _enumExtensions.PrioritiesLevelFromString(taskItem.Priority),
                 Category = taskItem.Category,
                 IsCompleted = bool.Parse(taskItem.IsCompleted),
@@ -65,6 +69,7 @@ namespace DeskAssistantGrpcService.Extensions
                 CreatedDate = entity.CreatedDate,
                 DueTime = entity.DueTime,
                 ReminderTime = entity.ReminderTime,
+                NotificationIsOn = entity.NotificationIsOn,
                 CompletedDate = entity.CompletedDate,
                 IsRecurring = entity.IsRecurring,
                 RecurrencePattern = entity.RecurrencePattern,
@@ -88,6 +93,7 @@ namespace DeskAssistantGrpcService.Extensions
                 CreatedDate = model.CreatedDate.ToString(),
                 DueTime = model.DueTime.ToString(),
                 ReminderTime = model.ReminderTime.ToString(),
+                IsNotificationOn = model.NotificationIsOn.ToString(),
                 CompletedDate = model.CompletedDate.ToString(),
                 IsRecurring = model.IsRecurring.ToString(),
                 RecurrencePattern = "None",
@@ -111,7 +117,8 @@ namespace DeskAssistantGrpcService.Extensions
                 Tags = entity.Tags ?? "",
                 CreatedDate = entity.CreatedDate.ToString(),
                 DueTime = entity.DueTime?.ToString() ?? "",
-                ReminderTime = entity.ReminderTime?.ToString() ?? "",
+                ReminderTime = entity.ReminderTime.ToString() ?? "",
+                IsNotificationOn = entity.NotificationIsOn.ToString(),
                 CompletedDate = entity.CompletedDate?.ToString() ?? "",
                 IsRecurring = entity.IsRecurring.ToString(),
                 RecurrencePattern = "None",
@@ -134,7 +141,7 @@ namespace DeskAssistantGrpcService.Extensions
                 Tags = entity.Tags ?? "",
                 CreatedDate = entity.CreatedDate.ToString(),
                 DueTime = entity.DueTime?.ToString() ?? "",
-                ReminderTime = entity.ReminderTime?.ToString() ?? "",
+                ReminderTime = entity.ReminderTime.ToString() ?? "",                
                 CompletedDate = entity.CompletedDate?.ToString() ?? "",
                 IsRecurring = entity.IsRecurring.ToString(),
                 RecurrencePattern = "None",

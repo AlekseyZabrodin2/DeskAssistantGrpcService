@@ -25,6 +25,7 @@ namespace DeskAssistantGrpcService.DataBase
                 entity.Property(task => task.DueDate).HasColumnType("date").IsRequired();
                 entity.Property(task => task.DueTime);
                 entity.Property(task => task.ReminderTime);
+                entity.Property(task => task.NotificationIsOn);
                 entity.Property(task => task.CompletedDate);
 
                 entity.Property(task => task.Priority).HasMaxLength(16).IsRequired();
