@@ -1,5 +1,6 @@
 ﻿using DeskAssistant.Core.Extensions;
 using DeskAssistant.Core.Models;
+using System.Globalization;
 using TelegramBotGrpcService;
 
 namespace DeskAssistantGrpcService.Extensions
@@ -41,9 +42,9 @@ namespace DeskAssistantGrpcService.Extensions
                 Name = taskItem.Name,
                 Description = taskItem.Description,
                 CreatedDate = DateTime.SpecifyKind(DateTime.Parse(taskItem.CreatedDate), DateTimeKind.Utc),
-                DueDate = DateOnly.Parse(taskItem.DueDate),
-                ReminderTime = TimeSpan.Parse(taskItem.ReminderTime),
-                NotificationIsOn = bool.Parse(taskItem.IsNotificationOn),
+                DueDate = ParseDueDate(taskItem.DueDate),
+                ReminderTime = TimeSpan.TryParse(taskItem.ReminderTime, out var reminder) ? reminder : TimeSpan.Zero,
+                NotificationIsOn = bool.TryParse(taskItem.IsNotificationOn, out var notificationOn) ? notificationOn : false,
                 Priority = _enumExtensions.PrioritiesLevelFromString(taskItem.Priority),
                 Category = taskItem.Category,
                 IsCompleted = bool.Parse(taskItem.IsCompleted),
@@ -51,6 +52,22 @@ namespace DeskAssistantGrpcService.Extensions
                 Tags = taskItem.Tags,
                 RecurrencePattern = "None"
             };
+        }
+
+        private DateOnly ParseDueDate(string dueDateString)
+        {
+            if (string.IsNullOrEmpty(dueDateString))
+                return DateOnly.FromDateTime(DateTime.Now);
+
+            var formats = new[] { "yyyy-MM-dd", "dd.MM.yyyy", "MM/dd/yyyy", "dd/MM/yyyy" };
+
+            if (DateOnly.TryParseExact(dueDateString, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dueDate))
+                return dueDate;
+
+            if (DateOnly.TryParse(dueDateString, out dueDate))
+                return dueDate;
+
+            return DateOnly.FromDateTime(DateTime.Now);
         }
 
         public CalendarTaskModel TaskEntityToCalendarTaskModel(CalendarTaskEntity entity)
