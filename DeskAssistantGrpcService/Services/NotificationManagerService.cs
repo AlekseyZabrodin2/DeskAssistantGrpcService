@@ -31,12 +31,17 @@ namespace DeskAssistantGrpcService.Services
         }
 
 
+        public const string LunchCheckSettingId = "DeskAssistant_LunchCheck";
+
         public async Task CreatNotificationsAsync(NotificationEntity notification)
         {
             await using var context = _contextNotificationDb.CreateDbContext();
 
             await context.Notifications.AddAsync(notification);
             await context.SaveChangesAsync();
+
+            if (notification.Id == LunchCheckSettingId)
+                return;
 
             _timerHelper.GraficsNotificationTimers(notification);
         }
@@ -80,6 +85,9 @@ namespace DeskAssistantGrpcService.Services
 
             foreach (var notification in notifications)
             {
+                if (notification.Id == LunchCheckSettingId)
+                    continue;
+
                 _timerHelper.GraficsNotificationTimers(notification);
             }
 
@@ -93,8 +101,11 @@ namespace DeskAssistantGrpcService.Services
 
             foreach (var notification in notifications)
             {
+                if (notification.Id == LunchCheckSettingId)
+                    continue;
+
                 _timerHelper.GraficsNotificationTimers(notification);
             }
-        }        
+        }
     }
 }

@@ -54,7 +54,9 @@ try
     builder.Services.AddGrpc();
     builder.Services.AddSingleton<IBirthdaysService, BirthdayServiceImpl>();
     builder.Services.AddSingleton<NotificationTimerHelper>();
-    builder.Services.AddSingleton<ITelegramNotificationService, TelegramNotificationService>();
+    builder.Services.AddSingleton<TelegramNotificationService>();
+    builder.Services.AddSingleton<ITelegramNotificationService>(sp => sp.GetRequiredService<TelegramNotificationService>());
+    builder.Services.AddHostedService<LunchOrderCheckService>();
     builder.Services.AddScoped<ITaskService, TaskServiceImpl>();
     builder.Services.AddSingleton<NotificationManagerService>();
     builder.Services.AddScoped<INotificationService>(sp => sp.GetRequiredService<NotificationManagerService>());
