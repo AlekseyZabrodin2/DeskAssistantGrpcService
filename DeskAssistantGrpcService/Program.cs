@@ -1,4 +1,4 @@
-using DeskAssistant.Core.Services;
+п»їusing DeskAssistant.Core.Services;
 using DeskAssistantGrpcService.DataBase;
 using DeskAssistantGrpcService.Helpers;
 using DeskAssistantGrpcService.Models;
@@ -179,11 +179,11 @@ void SetupApplicationStopping(WebApplication app)
 
         try
         {
-            // Останавливаем таймеры уведомлений
+            // РћСЃС‚Р°РЅР°РІР»РёРІР°РµРј С‚Р°Р№РјРµСЂС‹ СѓРІРµРґРѕРјР»РµРЅРёР№
             using var scope = app.Services.CreateScope();
             var timerHelper = scope.ServiceProvider.GetRequiredService<NotificationTimerHelper>();
             timerHelper.StopAllNotificationTimers();
-            logger.Info("? Все таймеры уведомлений остановлены.");
+            logger.Info("? Р’СЃРµ С‚Р°Р№РјРµСЂС‹ СѓРІРµРґРѕРјР»РµРЅРёР№ РѕСЃС‚Р°РЅРѕРІР»РµРЅС‹.");
         }
         catch (Exception ex)
         {
