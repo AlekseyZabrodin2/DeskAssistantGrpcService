@@ -13,6 +13,7 @@ namespace DeskAssistantGrpcService.Extensions
             {
                 Id = notificationItem.Id,
                 ClientId = notificationItem.ClientId,
+                NotificationTaskId = notificationItem.NotificationTaskId,
                 IsEnabled = bool.Parse(notificationItem.IsEnabled),
                 TimerId = Guid.Parse(notificationItem.TimerId),
                 NotificationTime = TimeSpan.Parse(notificationItem.NotificationTime),
@@ -33,6 +34,7 @@ namespace DeskAssistantGrpcService.Extensions
             {
                 Id = notification.Id.ToString(),
                 ClientId = notification.ClientId,
+                NotificationTaskId = notification.NotificationTaskId,
                 IsEnabled = notification.IsEnabled.ToString(),
                 TimerId = notification.TimerId.ToString(),
                 NotificationTime = notification.NotificationTime.ToString(),

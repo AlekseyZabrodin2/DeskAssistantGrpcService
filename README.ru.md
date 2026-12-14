@@ -69,12 +69,24 @@ D:\Develop\DeskAssistantGrpcService\DeskAssistantGrpcService\bin\Release\net9.0\
 
 ---
 
-### 3. Установка как Windows-службы
+### 3. Установка как Windows-службы, либо после ОБНОВЛЕНИЯ !!! 
+
+#### 🔹 Проверить есть ли служба
+
+```bash
+sc query "DeskAssistantGrpcService"
+```
 
 #### 🔹 Удалить старую версию (если есть)
 
 ```bash
 sc delete DeskAssistantGrpcService
+```
+
+#### 🔹 Сделать publish приложения
+
+```bash
+dotnet publish "D:\Develop\DeskAssistantGrpcService\DeskAssistantGrpcService\DeskAssistantGrpcService.csproj" --configuration Release --runtime win-x64 --self-contained true --output "D:\Develop\DeskAssistantGrpcService\DeskAssistantGrpcService\bin\Release\net9.0\win-x64\publish"
 ```
 
 #### 🔹 Создать новую службу

@@ -56,7 +56,7 @@ namespace DeskAssistantGrpcService.Helpers
                                                 $"   ├─ Время: {DateTime.Now:HH:mm:ss}\n" +
                                                 $"   └─ Запланированное время: {notification.NotificationTime:hh\\:mm}");
 
-                        await SendNotificationsAboutTasksTodayAsync();
+                        await SendNotificationsAboutTasksTodayAsync(notification);
                         await SendNotificationsAboutBirthdaysTodayAsync();
 
                         notification.IsSentToday = true;
@@ -90,25 +90,38 @@ namespace DeskAssistantGrpcService.Helpers
             return todayTasks;
         }
 
-        public async Task SendNotificationsAboutTasksTodayAsync()
+        public async Task SendNotificationsAboutTasksTodayAsync(NotificationEntity notification)
         {
             try
             {
                 var todayTasks = await GetTodayTasksAsync();
 
+                var notifiedTask = todayTasks.FirstOrDefault(t => t.Id == notification.NotificationTaskId);
+                if (notifiedTask != null)
+                {
+                    if (notifiedTask.NotificationIsOn)
+                    {
+                        await SendTaskNotificationAsync(notifiedTask);
+                    }
+                    return;
+                }
+
                 foreach (var taskItem in todayTasks)
                 {
-                    var taskModel = _calendarExtensions.TaskEntityToCalendarTaskModel(taskItem);
-
-                    _ = Task.Run(async () => _telegramService.NotificationAboutTasksAsync(taskModel));
-
-                    _logger.Info($"Уведомление для задачи - '{taskModel.Id}' успешно отправлено");
+                    await SendTaskNotificationAsync(taskItem);
                 }
             }
             catch (Exception ex)
             {
                 _logger.Error(ex, "gRPC: Ошибка отправки уведомления");
             }
+        }
+
+        private async Task SendTaskNotificationAsync(CalendarTaskEntity task)
+        {
+            var taskModel = _calendarExtensions.TaskEntityToCalendarTaskModel(task);
+            await _telegramService.NotificationAboutTasksAsync(taskModel);
+            _logger.Info($"Уведомление для задачи '{taskModel.Id}' успешно отправлено");
         }
 
         public async Task SendNotificationsAboutBirthdaysTodayAsync()
